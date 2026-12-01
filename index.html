@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Compare online deals by price, retailer trust, and product ratings.">
+  <title>DealFinder — Find the better deal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="topbar">
+      <a class="brand" href="#top" aria-label="DealFinder home">
+        <span class="brand-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 9.5 16 4l11 5.5v13L16 28 5 22.5z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m11 16 3.3 3.3L22 11.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+        <span>deal<span class="brand-accent">finder</span></span>
+      </a>
+      <div class="topbar-right"><span class="live-dot"></span><span id="connection-label">Search engine setup required</span></div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow"><span class="eyebrow-line"></span> SMARTER SHOPPING STARTS HERE</div>
+        <h1>Find the deal.<br><span>Skip the guesswork.</span></h1>
+        <p class="hero-copy">Search products across the web, then compare price, store reputation, and customer ratings in one place.</p>
+
+        <form id="search-form" class="search-box">
+          <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
+          <input id="search-input" type="search" maxlength="140" autocomplete="off" placeholder="What are you looking for? e.g. iPad Air M1 256GB" aria-label="Search for a product" required>
+          <button id="search-button" type="submit"><span>Find deals</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h12M10 4l6 6-6 6"/></svg></button>
+        </form>
+        <div class="popular-row"><span>TRY SEARCHING</span><button class="suggestion" data-query="iPad Air M1 256GB">iPad Air M1</button><button class="suggestion" data-query="wireless headphones">Wireless headphones</button><button class="suggestion" data-query="mechanical keyboard">Mechanical keyboard</button></div>
+      </section>
+
+      <section class="results-section" aria-live="polite">
+        <div class="results-heading">
+          <div><div class="section-kicker">YOUR RESULTS</div><h2 id="results-title">Ready when you are</h2><p id="results-subtitle">Enter a product above to compare available offers.</p></div>
+          <div id="result-count" class="result-count" hidden></div>
+        </div>
+
+        <div id="results-controls" class="controls" hidden>
+          <div class="tabs" role="group" aria-label="Sort results">
+            <button class="tab active" data-sort="overall">Best overall</button>
+            <button class="tab" data-sort="price">Lowest price</button>
+            <button class="tab" data-sort="trust">Most trusted</button>
+            <button class="tab" data-sort="quality">Top rated</button>
+          </div>
+          <label class="price-filter">Max price <span>$</span><input id="max-price" type="number" min="0" step="1" placeholder="Any"></label>
+        </div>
+
+        <div id="status-panel" class="status-panel welcome-panel">
+          <div class="welcome-illustration" aria-hidden="true">
+            <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+            <div class="glass"><div class="glass-shine"></div><div class="glass-check">✓</div></div>
+            <div class="spark spark-one">✦</div><div class="spark spark-two">✧</div><div class="spark spark-three">·</div>
+          </div>
+          <h3>Your next great find is one search away.</h3>
+          <p>We’ll bring together product listings and retailer pages, then organize what we can verify.</p>
+        </div>
+
+        <div id="results-list" class="results-list"></div>
+        <div id="results-note" class="results-note" hidden></div>
+      </section>
+
+      <section class="how-section">
+        <div class="section-kicker">A LITTLE MORE CLARITY</div>
+        <h2>Not all “best deals” are equal.</h2>
+        <div class="explain-grid">
+          <article class="explain-card"><div class="explain-icon price-icon">$</div><h3>Price</h3><p>Compares listed prices and includes shipping when the source provides a shipping amount.</p></article>
+          <article class="explain-card"><div class="explain-icon trust-icon">✓</div><h3>Store trust</h3><p>Uses a basic retailer-recognition signal. It is not a guarantee about a particular seller or listing.</p></article>
+          <article class="explain-card"><div class="explain-icon quality-icon">★</div><h3>Product quality</h3><p>Uses public star ratings and review counts when available. Missing ratings are not treated as verified quality.</p></article>
+        </div>
+        <details class="score-details"><summary>How the “Best overall” score works</summary><p>It is an estimate: 38% price, 34% retailer-trust signal, and 28% rating/review signal. Choose another tab to prioritize one factor. Always open the retailer page and confirm the final price, condition, shipping, returns, and seller before buying.</p></details>
+      </section>
+    </main>
+
+    <footer><a class="footer-brand" href="#top">deal<span>finder</span></a><span>Compare thoughtfully. Buy confidently.</span><span class="footer-note">Prices and availability can change.</span></footer>
+  </div>
+  <template id="result-template">
+    <article class="deal-card">
+      <div class="product-image-wrap"><img class="product-image" alt="" loading="lazy"><div class="image-placeholder">◇</div></div>
+      <div class="deal-main">
+        <div class="deal-meta"><span class="store-name"></span><span class="meta-dot">·</span><span class="store-domain"></span></div>
+        <h3 class="product-title"></h3>
+        <p class="product-snippet"></p>
+        <div class="signal-row"><span class="signal trust-signal"></span><span class="signal quality-signal"></span></div>
+      </div>
+      <div class="deal-side">
+        <div class="price-label">LISTED PRICE</div><div class="product-price"></div><div class="shipping-label"></div>
+        <div class="overall-score"><span class="score-number"></span><span>overall<br>match</span></div>
+        <a class="deal-link" target="_blank" rel="noopener noreferrer">View deal <span>↗</span></a>
+      </div>
+    </article>
+  </template>
+</body>
+</html>
